@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Promptor",
+  "version": "1.0",
+  "description": "Enhances selected text with Promptor AI.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "commands",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "options_page": "options.html",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Promptor"
+  },
+
+  "commands": {
+    "enhance-text": {
+      "suggested_key": {
+        "default": "Ctrl+M",
+        "mac": "Command+M"
+      },
+      "description": "Enhance text with Promptor"
+    }
+  },
+
+  "icons": {
+    "128": "icon128.png"
+  }
+}

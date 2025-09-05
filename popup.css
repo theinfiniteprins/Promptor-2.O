@@ -1,0 +1,29 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 10px 20px;
+  width: 250px;
+  background-color: #f4f4f9;
+  color: #333;
+}
+h1 {
+  font-size: 1.2em;
+  color: #1a73e8;
+  margin-top: 0;
+}
+p {
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+strong {
+  background-color: #e8f0fe;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+.author-credit {
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: right;
+  color: #666;
+  margin-top: 15px;
+}
