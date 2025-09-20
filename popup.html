@@ -7,6 +7,22 @@
 <body>
   <h1>Promptor</h1>
   <p>Select text on any page and press <strong>Ctrl+M</strong> (or <strong>Cmd+M</strong> on Mac) to enhance it.</p>
+
+  <div class="model-selector">
+    <fieldset>
+      <legend>Select Model</legend>
+      <div class="radio-group">
+        <input type="radio" id="flash" name="model" value="gemini-1.5-flash-latest" checked>
+        <label for="flash">Flash</label>
+      </div>
+      <div class="radio-group">
+        <input type="radio" id="pro" name="model" value="gemini-2.5-pro">
+        <label for="pro">Pro</label>
+      </div>
+    </fieldset>
+  </div>
+
   <p class="author-credit">Made by Prins Bhuva</p>
+  <script src="popup.js"></script>
 </body>
 </html>

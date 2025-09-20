@@ -60,10 +60,8 @@ function replaceAndSelect(textToInsert) {
 }
 
 // Main function to call the Google AI API and process the response.
-async function enhanceText(originalText, apiKey, tabId) {
-  // Using the model name from your example. Note: If 'gemini-2.0-flash' is not found,
-  // you may need to use a different model name like 'gemini-1.5-flash-latest'.
-  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+async function enhanceText(originalText, apiKey, tabId, model) {
+  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
   
   // The prompt structure as requested.
   const prompt = `Enhance the below prompt and in output just give enhanced prompt nothing else:\n\n${originalText}`;
@@ -126,13 +124,16 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
     return;
   }
 
-  // 1. Check if the API key is stored.
-  chrome.storage.sync.get('apiKey', async ({ apiKey }) => {
+  // 1. Check if the API key and selected model are stored.
+  chrome.storage.sync.get(['apiKey', 'selectedModel'], async ({ apiKey, selectedModel }) => {
     if (!apiKey) {
       // If no API key is found, open the options page for the user to add one.
       chrome.runtime.openOptionsPage();
       return;
     }
+    
+    // Set default model if none is selected
+    const modelToUse = selectedModel || 'gemini-1.5-flash-latest';
 
     // 2. Get the currently selected text from the page.
     const injectionResults = await chrome.scripting.executeScript({
@@ -158,7 +159,7 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
     });
 
     // 4. Call the main function to get the enhanced text from the API.
-    // Pass the original text and the retrieved API key.
-    enhanceText(selectedText, apiKey, tab.id);
+    // Pass the original text, the retrieved API key, and the selected model.
+    enhanceText(selectedText, apiKey, tab.id, modelToUse);
   });
 });

@@ -27,3 +27,42 @@ strong {
   color: #666;
   margin-top: 15px;
 }
+
+/* --- Added styles for model selector --- */
+.model-selector {
+  margin-top: 15px;
+}
+
+.model-selector fieldset {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.model-selector legend {
+  padding: 0 5px;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #333;
+}
+
+.model-selector .radio-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.model-selector .radio-group:last-child {
+  margin-bottom: 0;
+}
+
+.model-selector input[type="radio"] {
+  margin-right: 8px;
+  cursor: pointer;
+  accent-color: #1a73e8;
+}
+
+.model-selector label {
+  font-size: 0.9em;
+  cursor: pointer;
+}
