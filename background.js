@@ -133,7 +133,7 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
     }
     
     // Set default model if none is selected
-    const modelToUse = selectedModel || 'gemini-1.5-flash-latest';
+    const modelToUse = selectedModel || 'gemini-2.5-flash';
 
     // 2. Get the currently selected text from the page.
     const injectionResults = await chrome.scripting.executeScript({

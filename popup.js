@@ -16,8 +16,8 @@ function saveModelSelection() {
  * Defaults to 'flash' if no selection has been saved.
  */
 function restoreModelSelection() {
-  // Default to 'gemini-1.5-flash-latest' if no value is stored.
-  chrome.storage.sync.get({ selectedModel: 'gemini-1.5-flash-latest' }, (items) => {
+  // Default to 'gemini-2.5-flash' if no value is stored.
+  chrome.storage.sync.get({ selectedModel: 'gemini-2.5-flash' }, (items) => {
     const model = items.selectedModel;
     const radioToSelect = document.querySelector(`input[name="model"][value="${model}"]`);
     if (radioToSelect) {
