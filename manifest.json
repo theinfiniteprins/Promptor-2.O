@@ -33,6 +33,13 @@
         "mac": "Command+M"
       },
       "description": "Enhance text with Promptor"
+    },
+    "convert-to-json": {
+      "suggested_key": {
+        "default": "Alt+J",
+        "mac": "Alt+J"
+      },
+      "description": "Convert text to JSON with Promptor"
     }
   },
 
